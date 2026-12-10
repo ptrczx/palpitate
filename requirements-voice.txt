@@ -1,0 +1,13 @@
+# Voice (optional). Install after requirements.txt:
+#   pip install -r requirements-voice.txt
+#   pip install --no-deps openwakeword
+# openwakeword is installed without its dependencies because it lists tflite-runtime on
+# Linux, which has no build for current Python; the ONNX runtime below is what it uses here.
+numpy
+onnxruntime
+sounddevice
+useful-moonshine-onnx
+requests
+tqdm
+scipy
+scikit-learn

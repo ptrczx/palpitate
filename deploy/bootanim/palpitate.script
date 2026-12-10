@@ -1,0 +1,165 @@
+# palpitateOS boot animation for plymouth: the same opening as web/boot.js, drawn before the
+# desktop exists. The star fades in, the name slides out of it, then the star spins until
+# the browser takes over with the lockup in exactly the same place.
+# Generated: the name frames and the two tables below come from the real page at 1920x1080
+# Times assume plymouth's 50 refreshes a second.
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+W = Window.GetWidth();
+H = Window.GetHeight();
+s = Math.Min(H / 1080, W / 1920);
+N = 33;
+
+for (i = 0; i <= N; i++) {
+  img = Image("name-" + i + ".png");
+  if (s != 1) img = img.Scale(Math.Int(img.GetWidth() * s), Math.Int(img.GetHeight() * s));
+  name_img[i] = img;
+}
+star_size = Math.Int(334.8 * s);
+star_img = Image("star.png").Scale(star_size, star_size);
+
+# Star centre, in 1080p pixels right of the screen centre, for each name frame.
+star_x[0] = -0.0;
+star_x[1] = -0.4;
+star_x[2] = -1.6;
+star_x[3] = -3.7;
+star_x[4] = -6.9;
+star_x[5] = -11.2;
+star_x[6] = -17.0;
+star_x[7] = -24.3;
+star_x[8] = -33.4;
+star_x[9] = -44.8;
+star_x[10] = -58.7;
+star_x[11] = -75.9;
+star_x[12] = -96.9;
+star_x[13] = -122.6;
+star_x[14] = -153.7;
+star_x[15] = -190.7;
+star_x[16] = -232.6;
+star_x[17] = -276.4;
+star_x[18] = -318.3;
+star_x[19] = -355.3;
+star_x[20] = -386.4;
+star_x[21] = -412.1;
+star_x[22] = -433.1;
+star_x[23] = -450.3;
+star_x[24] = -464.2;
+star_x[25] = -475.6;
+star_x[26] = -484.7;
+star_x[27] = -492.0;
+star_x[28] = -497.8;
+star_x[29] = -502.1;
+star_x[30] = -505.3;
+star_x[31] = -507.4;
+star_x[32] = -508.6;
+star_x[33] = -509.0;
+# Degrees turned through one half turn, in 48 steps (the easing of the thinking animation).
+spin[0] = 0;
+spin[1] = 0.07;
+spin[2] = 0.3;
+spin[3] = 0.7;
+spin[4] = 1.28;
+spin[5] = 2.05;
+spin[6] = 3.03;
+spin[7] = 4.25;
+spin[8] = 5.71;
+spin[9] = 7.45;
+spin[10] = 9.49;
+spin[11] = 11.86;
+spin[12] = 14.6;
+spin[13] = 17.74;
+spin[14] = 21.33;
+spin[15] = 25.41;
+spin[16] = 30.05;
+spin[17] = 35.28;
+spin[18] = 41.16;
+spin[19] = 47.74;
+spin[20] = 55.02;
+spin[21] = 63;
+spin[22] = 71.6;
+spin[23] = 80.67;
+spin[24] = 90;
+spin[25] = 99.33;
+spin[26] = 108.4;
+spin[27] = 117;
+spin[28] = 124.98;
+spin[29] = 132.26;
+spin[30] = 138.84;
+spin[31] = 144.72;
+spin[32] = 149.95;
+spin[33] = 154.59;
+spin[34] = 158.67;
+spin[35] = 162.26;
+spin[36] = 165.4;
+spin[37] = 168.14;
+spin[38] = 170.51;
+spin[39] = 172.55;
+spin[40] = 174.29;
+spin[41] = 175.75;
+spin[42] = 176.97;
+spin[43] = 177.95;
+spin[44] = 178.72;
+spin[45] = 179.3;
+spin[46] = 179.7;
+spin[47] = 179.93;
+spin[48] = 180;
+
+name = Sprite();
+name.SetZ(1);
+name.SetX(Window.GetX() + W / 2 + (440 - 960) * s);
+name.SetY(Window.GetY() + H / 2 + (440 - 540) * s);
+star = Sprite();
+star.SetZ(2);
+star.SetOpacity(0);
+
+fun place_star(img, cx) {
+  star.SetImage(img);
+  star.SetX(Window.GetX() + W / 2 + cx * s - img.GetWidth() / 2);
+  star.SetY(Window.GetY() + H / 2 - img.GetHeight() / 2);
+}
+
+FADE_AT = 0.3;  FADE_S = 0.9;
+SLIDE_AT = 1.4; SLIDE_S = 1.1;
+SPIN_AT = 2.6;  HALF_S = 1.6;
+tick = 0;
+done = 0;
+
+fun refresh() {
+  if (done) return;
+  t = tick / 50;
+  tick++;
+  if (t < FADE_AT) return;
+  if (t < SLIDE_AT) {
+    k = Math.Min(1, (t - FADE_AT) / FADE_S);
+    grow = 1 - (1 - k) * (1 - k) * (1 - k);
+    size = Math.Int(star_size * (0.8 + 0.2 * grow));
+    place_star(star_img.Scale(size, size), star_x[0]);
+    star.SetOpacity(k);
+    return;
+  }
+  star.SetOpacity(1);
+  if (t < SPIN_AT) {
+    i = Math.Min(N, Math.Int((t - SLIDE_AT) / SLIDE_S * N + 0.5));
+    name.SetImage(name_img[i]);
+    place_star(star_img, star_x[i]);
+    return;
+  }
+  name.SetImage(name_img[N]);
+  turn = (t - SPIN_AT) / HALF_S;
+  half = Math.Int(turn);
+  step = Math.Int((turn - half) * 48 + 0.5);
+  angle = (half % 2) * 180 + spin[step];
+  place_star(star_img.Rotate(angle * Math.Pi / 180), star_x[N]);
+}
+Plymouth.SetRefreshFunction(refresh);
+
+# Leaving for the desktop: stand the star upright. This frame stays on screen until the
+# browser draws the same lockup over it.
+fun quit() {
+  done = 1;
+  name.SetImage(name_img[N]);
+  place_star(star_img, star_x[N]);
+  star.SetOpacity(1);
+}
+Plymouth.SetQuitFunction(quit);

@@ -1,0 +1,29 @@
+# Secrets and local state: never commit
+config.json
+tokens.json
+*.key
+.env
+
+cache/
+__pycache__/
+*.pyc
+.DS_Store
+server.log
+server.pid
+.venv/
+
+# Wake word training workspace (third-party trainer, datasets, models in progress)
+training/
+memory.json
+contacts.json
+reminders.json
+
+# Recordings of the owner saying the wake word (training material)
+wake_clips/
+
+# Personal photos shown behind the lyrics and the idle clock
+backgrounds/
+
+# Session notes and voice-trained wake word models: personal, kept out of the public copy
+STATUS.md
+models/

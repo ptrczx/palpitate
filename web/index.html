@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>palpitateOS</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/boot.css">
+</head>
+<body data-view="boot">
+<div id="boot"><div id="boot-lockup"><img id="boot-star" src="/logo.png" alt=""><div id="boot-word"><img src="/wordmark.png" alt="palpitateOS"></div></div></div>
+<script src="/boot.js"></script>
+<div id="app">
+
+  <div id="corner">
+    <button id="status" aria-label="Problem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.6 2.6 19.8h18.8z"/><path d="M12 10v4.6"/><circle cx="12" cy="17.2" r="0.6" fill="currentColor"/>
+      </svg>
+    </button>
+    <span id="timer-chip">
+      <svg id="timer-dial" viewBox="0 0 24 24" fill="none" stroke-linecap="round">
+        <path d="M10 1.6h4M12 1.6v2.2" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="12" cy="13.5" r="8.6" stroke="#333" stroke-width="2"/>
+        <circle id="timer-arc" cx="12" cy="13.5" r="8.6" stroke="currentColor" stroke-width="2" pathLength="100" transform="rotate(-90 12 13.5)"/>
+        <line id="timer-hand" x1="12" y1="13.5" x2="12" y2="7.6" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="12" cy="13.5" r="1.1" fill="currentColor"/>
+      </svg>
+      <span id="timer-text"></span>
+    </span>
+    <span id="clock-small"></span>
+    <button id="btn-mic" aria-label="Microphone on or off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M12 3.5a2.8 2.8 0 0 0-2.8 2.8v5.4a2.8 2.8 0 0 0 5.6 0V6.3A2.8 2.8 0 0 0 12 3.5z" fill="currentColor" stroke="none"/>
+        <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5"/>
+        <path class="mic-slash" d="M4.5 4.5l15 15"/>
+      </svg>
+    </button>
+    <button id="btn-assistant" aria-label="Assistant">
+      <img class="mark" src="/logo.png" alt="">
+    </button>
+  </div>
+
+  <main id="player">
+    <section id="now">
+      <div id="art-wrap">
+        <svg id="art-fallback" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zm10-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <img class="art" id="art-a" alt="">
+        <img class="art" id="art-b" alt="">
+      </div>
+      <div id="meta">
+        <div id="title"></div>
+        <div id="artist"></div>
+        <div id="source"><span id="source-kind"></span><img id="source-img" alt=""><span id="source-name"></span></div>
+      </div>
+      <div id="progress">
+        <div id="bar"><div id="bar-fill"></div></div>
+        <div id="times"><span id="elapsed">0:00</span><span id="remaining">-0:00</span></div>
+      </div>
+      <div id="controls">
+        <button id="btn-prev" class="ctl" aria-label="Previous track">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="3.2" height="16" rx="1"/><path class="tri" d="M19.5 5.2v13.6L8.9 12z"/></svg>
+        </button>
+        <button id="btn-play" class="ctl big" aria-label="Play or pause">
+          <svg id="icon-play" viewBox="0 0 24 24"><path class="tri" d="M7.6 4.4v15.2L20 12z"/></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24"><rect x="5" y="3.5" width="5" height="17" rx="1.1"/><rect x="14" y="3.5" width="5" height="17" rx="1.1"/></svg>
+        </button>
+        <button id="btn-next" class="ctl" aria-label="Next track">
+          <svg viewBox="0 0 24 24"><rect x="17.3" y="4" width="3.2" height="16" rx="1"/><path class="tri" d="M4.5 5.2v13.6L15.1 12z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="lyrics">
+      <div class="bg"><div class="bg-img"></div><div class="bg-img"></div></div>
+      <div id="lyrics-lines" class="lc"></div>
+      <div id="lyrics-plain" class="lc"></div>
+      <div id="lyrics-msg" class="lc"></div>
+      <div id="lyrics-loading"><span></span><span></span><span></span></div>
+    </section>
+  </main>
+
+  <div id="idle">
+    <div class="bg"><div class="bg-img"></div><div class="bg-img"></div></div>
+    <div id="idle-time"></div>
+    <div id="idle-date"></div>
+    <div id="idle-note"></div>
+  </div>
+
+  <div id="setup">
+    <h1>Desk Player</h1>
+    <p id="setup-text"></p>
+    <button id="btn-login">Log in with Spotify</button>
+  </div>
+
+  <div id="assistant">
+    <div id="as-head">
+      <div id="as-status"><span id="as-mark"><img class="mark" src="/logo.png" alt=""></span><span id="as-state"></span></div>
+      <button id="as-mic" aria-label="Microphone on or off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M12 3.5a2.8 2.8 0 0 0-2.8 2.8v5.4a2.8 2.8 0 0 0 5.6 0V6.3A2.8 2.8 0 0 0 12 3.5z" fill="currentColor" stroke="none"/>
+        <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5"/>
+        <path class="mic-slash" d="M4.5 4.5l15 15"/>
+      </svg>
+      </button>
+      <button id="as-close" aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="as-log"></div>
+    <div id="as-input"><span id="as-text"></span><span id="as-caret"></span></div>
+    <div id="kb"></div>
+  </div>
+
+  <div id="upnext">
+    <div id="upnext-label">Up next</div>
+    <div id="upnext-row">
+      <img id="upnext-art" alt="">
+      <div id="upnext-text">
+        <div id="upnext-title"></div>
+        <div id="upnext-artist"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="timer-done"><div id="timer-done-label"></div><div id="timer-done-hint">Tap to dismiss</div></div>
+
+  <div id="volume"><div id="volume-track"><div id="volume-fill"></div></div><div id="volume-text"></div></div>
+
+  <div id="notice"><div id="notice-time"></div><div id="notice-text"></div><div id="notice-hint">Tap to dismiss</div></div>
+
+  <div id="toast"></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

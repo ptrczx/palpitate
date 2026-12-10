@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>local.palpitate.calhelper</string>
+  <key>CFBundleName</key><string>Claudia calendar helper</string>
+  <key>NSCalendarsFullAccessUsageDescription</key><string>Claudia reads your events and adds new ones when you ask her to.</string>
+  <key>NSCalendarsUsageDescription</key><string>Claudia reads your events and adds new ones when you ask her to.</string>
+</dict>
+</plist>

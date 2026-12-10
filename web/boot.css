@@ -1,0 +1,40 @@
+/* The opening screen: the star, then "palpitateOS" sliding out of it. Used by the page
+   (index.html) and by deploy/loading.html on the board. Driven by boot.js.
+   The name is web/wordmark.png, cut from the owner's artwork with a transparent background. */
+#boot {
+  --u: min(1vh, 0.5625vw);   /* one hundredth of the height of a 16:9 box that fits the screen */
+  position: fixed; inset: 0; z-index: 100; background: #000; cursor: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: background-color 0.8s ease;
+}
+#boot-lockup { display: flex; align-items: center; }
+#boot-star {
+  flex: none; width: calc(31 * var(--u)); height: calc(31 * var(--u));   /* the picture has a margin; the star itself is 24 */
+  opacity: 0; transform: scale(0.8);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#boot-star.on { opacity: 1; transform: none; }
+/* The name sits against the right edge of a box that grows from nothing, so it slides out
+   of the star; the lockup stays centred, which moves the star left. Nothing is opaque here:
+   the box reaches back to the star's centre and the name fades out across the star's right
+   half, so it seems to go into the star instead of being cut off beside it. */
+#boot-star { position: relative; z-index: 1; }
+#boot-word {
+  box-sizing: content-box; width: 0; overflow: hidden; display: flex; justify-content: flex-end;
+  margin-left: calc(-15.5 * var(--u)); padding-left: calc(15.5 * var(--u));
+  transition: width 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+  -webkit-mask-image: linear-gradient(to right, transparent calc(3 * var(--u)), #000 calc(15 * var(--u)));
+  mask-image: linear-gradient(to right, transparent calc(3 * var(--u)), #000 calc(15 * var(--u)));
+}
+#boot-word img {
+  flex: none; display: block; height: calc(17.2 * var(--u)); width: auto;
+  padding-left: calc(1 * var(--u));
+  /* Closed, the name's end is at the star's centre, not at its edge. */
+  transform: translateX(calc(-15.5 * var(--u)));
+  transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+#boot-word.open img { transform: none; }
+#boot.instant #boot-star, #boot.instant #boot-word, #boot.instant #boot-word img { transition: none; }
+/* Leaving: the star swells and fades while the black clears to show the player. */
+#boot.leaving { background-color: transparent; pointer-events: none; }
+#boot.leaving #boot-star { transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.3, 0, 0.6, 1); opacity: 0; }

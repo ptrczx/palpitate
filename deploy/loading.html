@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Shown by the kiosk browser the moment it starts. Plays the opening (web/boot.css and
+     web/boot.js) and moves on to the page once the server answers. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>palpitateOS</title>
+<link rel="stylesheet" href="../web/boot.css">
+<style>html, body { width: 100%; height: 100%; margin: 0; background: #000; overflow: hidden; }</style>
+</head>
+<body>
+<div id="boot" data-mode="wait" data-url="http://127.0.0.1:8888/"><div id="boot-lockup"><img id="boot-star" src="../web/logo.png" alt=""><div id="boot-word"><img src="../web/wordmark.png" alt="palpitateOS"></div></div></div>
+<script src="../web/boot.js"></script>
+</body>
+</html>
